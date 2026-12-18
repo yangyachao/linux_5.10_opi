@@ -12,7 +12,10 @@
 
 struct hpio;
 
+#ifndef _HP_ENDIO_DEFINED_
+#define _HP_ENDIO_DEFINED_
 typedef void (*hp_endio)(struct hpio *);
+#endif
 
 void hyperhold_disable(bool force);
 void hyperhold_enable(void);

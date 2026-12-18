@@ -291,7 +291,7 @@ void *workingset_eviction(struct page *page, struct mem_cgroup *target_memcg)
 void workingset_refault(struct page *page, void *shadow)
 {
 	bool file = page_is_file_lru(page);
-	struct mem_cgroup *eviction_memcg;
+	struct mem_cgroup *eviction_memcg = NULL;
 	struct lruvec *eviction_lruvec;
 	unsigned long refault_distance;
 	unsigned long workingset_size;

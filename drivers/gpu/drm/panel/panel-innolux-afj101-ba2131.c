@@ -27,7 +27,7 @@ struct panel_init_cmd {
 	const char *data;
 };
 
-static const char * const regulator_names[] = {
+static const char * const regulator_names[] __maybe_unused = {
 	"dvdd",
 	"avdd",
 	"cvdd"

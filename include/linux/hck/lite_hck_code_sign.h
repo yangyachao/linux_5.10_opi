@@ -9,11 +9,12 @@
 #include <linux/hck/lite_vendor_hooks.h>
 
 #ifndef CONFIG_HCK
-
+#undef CALL_HCK_LITE_HOOK
 #define CALL_HCK_LITE_HOOK(name, args...)
+#undef REGISTER_HCK_LITE_HOOK
 #define REGISTER_HCK_LITE_HOOK(name, probe)
+#undef REGISTER_HCK_LITE_DATA_HOOK
 #define REGISTER_HCK_LITE_DATA_HOOK(name, probe, data)
-
 #else
 
 DECLARE_HCK_LITE_HOOK(code_sign_verify_certchain_lhck,

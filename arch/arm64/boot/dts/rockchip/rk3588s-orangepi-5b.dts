@@ -415,3 +415,16 @@
 &sdhci {
 	status = "okay";
 };
+
+/* OHOS7 USB2 High-Speed HDC peripheral mode on Type-C OTG port (fc000000.usb) */
+&usbdp_phy0_u3 {
+	status = "disabled";
+};
+
+&usbdrd_dwc3_0 {
+	dr_mode = "peripheral";
+	phys = <&u2phy0_otg>;
+	phy-names = "usb2-phy";
+	maximum-speed = "high-speed";
+	/delete-property/ usb-role-switch;
+};

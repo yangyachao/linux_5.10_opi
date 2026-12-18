@@ -74,7 +74,7 @@ static int build_merkle_tree_level(struct file *filp, unsigned int level,
 				   u8 *pending_hashes,
 				   struct ahash_request *req)
 {
-	struct inode *inode = file_inode(filp);
+	struct inode *inode __maybe_unused = file_inode(filp);
 	const struct fsverity_operations *vops = inode->i_sb->s_vop;
 	struct file_ra_state ra = { 0 };
 	unsigned int pending_size = 0;
@@ -180,7 +180,7 @@ static int build_merkle_tree(struct file *filp,
 			     u8 *root_hash,
 			     size_t data_size)
 {
-	struct inode *inode = file_inode(filp);
+	struct inode *inode __maybe_unused = file_inode(filp);
 	u8 *pending_hashes;
 	struct ahash_request *req;
 	u64 blocks;
@@ -226,7 +226,7 @@ out:
 static int enable_verity(struct file *filp,
 			 const struct fsverity_enable_arg *arg)
 {
-	struct inode *inode = file_inode(filp);
+	struct inode *inode __maybe_unused = file_inode(filp);
 	struct fsverity_descriptor *desc;
 	size_t desc_size = sizeof(*desc) + arg->sig_size;
 	int err;
@@ -274,7 +274,7 @@ out:
 int fsverity_enable_with_descriptor(struct file *filp,
 	void *_desc, size_t desc_size)
 {
-	struct inode *inode = file_inode(filp);
+	struct inode *inode __maybe_unused = file_inode(filp);
 	const struct fsverity_operations *vops = inode->i_sb->s_vop;
 	struct merkle_tree_params params = { };
 	struct fsverity_descriptor *desc = (struct fsverity_descriptor *)_desc;
@@ -396,7 +396,7 @@ EXPORT_SYMBOL_GPL(fsverity_enable_with_descriptor);
  */
 int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
 {
-	struct inode *inode = file_inode(filp);
+	struct inode *inode __maybe_unused = file_inode(filp);
 	struct fsverity_enable_arg arg;
 
 	if (copy_from_user(&arg, uarg, sizeof(arg)))
@@ -425,7 +425,7 @@ EXPORT_SYMBOL_GPL(fsverity_ioctl_enable);
 static int check_file_and_enable_verity(struct file *filp,
 	const struct fsverity_enable_arg *arg)
 {
-	struct inode *inode = file_inode(filp);
+	struct inode *inode __maybe_unused = file_inode(filp);
 	int err;
 	/*
 	 * Require a regular file with write access.  But the actual fd must
@@ -486,7 +486,7 @@ static int code_sign_copy_merkle_tree(struct file *filp,
 				 const void *_desc,
 				 const struct merkle_tree_params *params)
 {
-	struct inode *inode = file_inode(filp);
+	struct inode *inode __maybe_unused = file_inode(filp);
 	const struct fsverity_operations *vops = inode->i_sb->s_vop;
 	u8 *tree_data;
 	u64 blocks, i;
@@ -594,7 +594,7 @@ static int code_sign_init_descriptor(struct inode *inode,
  */
 int fsverity_ioctl_enable_code_sign(struct file *filp, const void __user *uarg)
 {
-	struct inode *inode = file_inode(filp);
+	struct inode *inode __maybe_unused = file_inode(filp);
 	struct code_sign_enable_arg arg;
 
 	if (copy_from_user(&arg, uarg, sizeof(arg)))

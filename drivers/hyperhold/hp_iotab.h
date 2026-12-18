@@ -22,7 +22,10 @@ enum hpio_state {
 
 struct hpio;
 
+#ifndef _HP_ENDIO_DEFINED_
+#define _HP_ENDIO_DEFINED_
 typedef void (*hp_endio)(struct hpio *);
+#endif
 
 struct hpio {
 	u32 eid;
