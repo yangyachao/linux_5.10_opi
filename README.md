@@ -1,3 +1,26 @@
+# linux_5.10_opi (OpenHarmony 7.0 — Orange Pi 5B / RK3588S)
+
+本仓库为 **Orange Pi 5B (RK3588S)** 适配 **OpenHarmony 7.0 (`OpenHarmony-v7.0-Release`)** 的 Linux 5.10 内核仓库（对应 `kernel/linux/linux-5.10_rockchip`），配合主入口与补丁仓使用：
+
+- **主入口与完整构建/烧录指南**：[yangyachao/orangepi-5b-ohos7](https://github.com/yangyachao/orangepi-5b-ohos7)
+
+## 主要适配内容
+
+- 同步 OpenHarmony 7.0 主线 `drivers/accesstokenid/access_tokenid.c`（兼容 root uid 与 OH 7.0 SPM ioctl）
+- 合入 OpenHarmony 7.0 内核公共模块（`auth_ctl`、`ucollection`、`code_sign`、`memory_security`、`xpm`、`container_escape_detection`）与 `platform_trace_event.h`
+- 修复 `drm_gem_fb_prepare_fb()` 空指针解引用 Panic 与 Clang 15+ 编译告警/错误
+- 固定 `rk3588-linux.dtsi` eMMC 别名 `mmc0 = &sdhci` 并完善 Orange Pi 5B DTS 配置
+
+## 参考仓库与致谢（References & Acknowledgments）
+
+本内核仓基于以下上游开源仓库移植演进，谨向原仓库作者与开源社区致谢：
+
+- **直接上游基线**：[ohos-porting-communities/linux_5.10_opi](https://gitcode.com/ohos-porting-communities/linux_5.10_opi)（分支 `OpenHarmony-6.0-Beta1`，commit `1c5178c0a`）
+- **OpenHarmony 7.0 内核主干与公共模块**：[openharmony/manifest](https://gitcode.com/openharmony/manifest)（Tag `OpenHarmony-v7.0-Release`）
+- **Orange Pi 官方 RK3588 BSP 参考**：[orangepi-xunlong/linux-orangepi](https://github.com/orangepi-xunlong/linux-orangepi)
+
+---
+
 # How do I submit patches to Android Common Kernels
 
 1. BEST: Make all of your changes to upstream Linux. If appropriate, backport to the stable releases.
