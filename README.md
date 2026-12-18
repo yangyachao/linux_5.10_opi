@@ -2,6 +2,7 @@
 
 本仓库为 **Orange Pi 5B (RK3588S)** 适配 **OpenHarmony 7.0 (`OpenHarmony-v7.0-Release`)** 的 Linux 5.10 内核仓库（对应 `kernel/linux/linux-5.10_rockchip`），配合主入口与补丁仓使用：
 
+- **项目主页 / 详细教程**：https://yangyachao.com/orangepi-5b-ohos7
 - **主入口与完整构建/烧录指南**：[yangyachao/orangepi-5b-ohos7](https://github.com/yangyachao/orangepi-5b-ohos7)
 
 ## 主要适配内容
@@ -18,6 +19,10 @@
 - **直接上游基线**：[ohos-porting-communities/linux_5.10_opi](https://gitcode.com/ohos-porting-communities/linux_5.10_opi)（分支 `OpenHarmony-6.0-Beta1`，commit `1c5178c0a`）
 - **OpenHarmony 7.0 内核主干与公共模块**：[openharmony/manifest](https://gitcode.com/openharmony/manifest)（Tag `OpenHarmony-v7.0-Release`）
 - **Orange Pi 官方 RK3588 BSP 参考**：[orangepi-xunlong/linux-orangepi](https://github.com/orangepi-xunlong/linux-orangepi)
+
+## 开源协议（License）
+
+严格沿用 Linux 内核根目录 [COPYING](COPYING) 与 `LICENSES/`，采用 **GPL-2.0-only WITH Linux-syscall-note**。
 
 ---
 
